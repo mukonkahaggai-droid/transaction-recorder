@@ -1,4 +1,4 @@
-// Transaction Recorder - phone version.
+// New Apostolic Transaction Record - phone version.
 // Records are kept in this phone's browser storage (localStorage).
 (function () {
   const KEY = "transaction-recorder-v1";
@@ -217,6 +217,7 @@
     const newPage = () => {
       pdf.addPage();
       page++;
+      pdf.text(margin, 30, "NEW APOSTOLIC CHURCH  -  TRANSACTION RECORD", 8.5, true, [0.36, 0.56, 0.82]);
       pdf.text(margin, 50, lg.title, 18, true, BLUE);
       pdf.text(margin, 68, `Started: ${lg.created}     Last updated: ${printed}`, 9, false, [0.35, 0.35, 0.35]);
       pdf.line(margin, 78, pdf.width - margin, 78, 1, BLUE);
@@ -306,7 +307,7 @@
   $("btnBackup").onclick = () => open("dlgBackup");
   $("btnDoBackup").onclick = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    downloadBlob(blob, `Transaction Recorder backup ${niceDate(new Date())}.json`);
+    downloadBlob(blob, `NAC Records backup ${niceDate(new Date())}.json`);
     toast("Backup file saved");
   };
   $("btnDoRestore").onclick = () => $("fRestore").click();
@@ -326,7 +327,7 @@
       render();
       toast("Backup restored");
     } catch (err) {
-      alert("That file is not a Transaction Recorder backup.");
+      alert("That file is not a NAC Records backup.");
     }
   };
 

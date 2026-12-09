@@ -1,6 +1,6 @@
 // Keeps the app working without internet once it has been opened.
-const CACHE = "transaction-recorder-v1";
-const FILES = ["./", "index.html", "app.js", "pdf.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "transaction-recorder-v2";
+const FILES = ["./", "index.html", "app.js", "pdf.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "favicon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
